@@ -21,6 +21,7 @@ java {
 
 application {
     mainClass = 'ardwloop.demo.StartDemo'
+    applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED']
 }
 
 tasks.withType(Test).configureEach {
@@ -30,4 +31,3 @@ tasks.withType(Test).configureEach {
         showStandardStreams = true
     }
 }
-

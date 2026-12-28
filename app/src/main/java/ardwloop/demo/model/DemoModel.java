@@ -32,13 +32,16 @@ public class DemoModel {
 
     ArdwloopModel model;
 
-    public DemoModel(Consumer<ArdwloopStatus> fireStatusChanged) {
+    final CustomPortSelector selector;
+
+    public DemoModel(CustomPortSelector selector, Consumer<ArdwloopStatus> fireStatusChanged) {
+        this.selector = selector;
         this.program = new DemoProgram(fireStatusChanged);
     }
 
     public void start(AbstractLoop refresher) {
         ArdwloopStarter.get().setRetryConnection(true);
-        ArdwloopStarter.get().setSelector(new CustomSelector());
+        ArdwloopStarter.get().setSelector(selector);
         model = ArdwloopStarter.get().start(program, IArdwConfig.BAUD_9600, refresher);
     }
 

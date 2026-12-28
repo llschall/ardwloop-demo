@@ -16,11 +16,12 @@
 package ardwloop.demo;
 
 import ardwloop.demo.controller.DemoController;
+import ardwloop.demo.model.CustomPortSelector;
 
 public class StartDemo {
 
     static void main(String[] args) {
-        DemoController controller = new DemoController();
+        DemoController controller = new DemoController(new CustomPortSelector());
         controller.launch();
     }
 

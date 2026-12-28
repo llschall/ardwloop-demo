@@ -21,6 +21,7 @@ import ardwloop.demo.model.DemoModel;
 import org.llschall.ardwloop.ArdwloopStarter;
 import org.llschall.ardwloop.ArdwloopStatus;
 import org.llschall.ardwloop.motor.AbstractLoop;
+import org.llschall.ardwloop.serial.IArdwPortSelector;
 
 import javax.swing.*;
 import java.awt.*;
@@ -41,8 +42,9 @@ public class DemoView extends JFrame {
     StartPanel startPnl;
     LedPanel ledPnl;
 
-    public DemoView(DemoModel model) {
+    public DemoView(DemoModel model, IArdwPortSelector selector) {
         this.model = model;
+        this.portPnl = new PortPanel(model.getBaudRate(), selector);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setTitle("Ardwloop Demo");
@@ -58,7 +60,6 @@ public class DemoView extends JFrame {
         JPanel versionPnl = new JPanel(new FlowLayout());
         versionPnl.add(versionLbl);
 
-        portPnl = new PortPanel(model.getBaudRate());
         startPnl = new StartPanel(controller);
         ledPnl = new LedPanel(controller);
         LinePanel exitPnl = new LinePanel(controller, DemoCommands.EXIT);

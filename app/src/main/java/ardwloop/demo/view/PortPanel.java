@@ -15,8 +15,8 @@
  */
 package ardwloop.demo.view;
 
-import ardwloop.demo.model.CustomSelector;
 import org.llschall.ardwloop.serial.ArdwPortDescriptor;
+import org.llschall.ardwloop.serial.IArdwPortSelector;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -26,9 +26,7 @@ import java.util.List;
 
 class PortPanel extends JPanel {
 
-    PortPanel(int baud) {
-
-        CustomSelector selector = new CustomSelector();
+    PortPanel(int baud, IArdwPortSelector selector) {
 
         List<ArdwPortDescriptor> ports = selector.list();
 

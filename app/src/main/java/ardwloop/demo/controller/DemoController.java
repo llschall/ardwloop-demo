@@ -16,6 +16,7 @@
 package ardwloop.demo.controller;
 
 import ardwloop.demo.model.DemoModel;
+import ardwloop.demo.model.CustomPortSelector;
 import ardwloop.demo.utils.DemoException;
 import ardwloop.demo.view.DemoButton;
 import ardwloop.demo.view.DemoView;
@@ -32,9 +33,9 @@ public class DemoController implements ActionListener {
     final DemoModel model;
     final DemoView view;
 
-    public DemoController() {
-        model = new DemoModel(this::fireStateChanged);
-        view = new DemoView(model);
+    public DemoController(CustomPortSelector selector) {
+        model = new DemoModel(selector, this::fireStateChanged);
+        view = new DemoView(model, selector);
     }
 
     private void fireStateChanged(ArdwloopStatus status) {

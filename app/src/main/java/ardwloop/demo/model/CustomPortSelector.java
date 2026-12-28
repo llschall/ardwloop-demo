@@ -22,7 +22,7 @@ import org.llschall.ardwloop.serial.IArdwPortSelector;
 
 import java.util.List;
 
-public class CustomSelector implements IArdwPortSelector {
+public class CustomPortSelector implements IArdwPortSelector {
 
     final DefaultPortSelector delegate = new DefaultPortSelector();
 

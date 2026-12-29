@@ -18,10 +18,15 @@ package ardwloop.demo;
 import ardwloop.demo.controller.DemoController;
 import ardwloop.demo.model.CustomPortSelector;
 
-public class StartDemo {
+public class DemoApp {
 
     static void main(String[] args) {
-        DemoController controller = new DemoController(new CustomPortSelector());
+
+        // Replace the empty String with the actual system name of
+        // any port to force its selection
+        CustomPortSelector selector = new CustomPortSelector("");
+
+        DemoController controller = new DemoController(selector);
         controller.launch();
     }
 

@@ -20,7 +20,7 @@ java {
 }
 
 application {
-    mainClass = 'ardwloop.demo.StartDemo'
+    mainClass = 'ardwloop.demo.DemoApp'
     applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED']
 }
 

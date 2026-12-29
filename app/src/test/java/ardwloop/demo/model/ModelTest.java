@@ -21,7 +21,7 @@ import org.junit.jupiter.api.Test;
 public class ModelTest {
     @Test
     public void testModel() {
-        DemoModel model = new DemoModel(new CustomPortSelector(), (s) -> {
+        DemoModel model = new DemoModel(new CustomPortSelector(""), (s) -> {
             // do nothing
         });
         Assertions.assertFalse(model.program.isLedOn.get());

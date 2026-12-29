@@ -15,6 +15,7 @@
  */
 package ardwloop.demo.model;
 
+import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.llschall.ardwloop.serial.ArdwPortDescriptor;
 import org.llschall.ardwloop.serial.DefaultPortSelector;
@@ -26,8 +27,18 @@ public class CustomPortSelector implements IArdwPortSelector {
 
     final DefaultPortSelector delegate = new DefaultPortSelector();
 
+    final String portName;
+
+    public CustomPortSelector(String portName) {
+        this.portName = portName;
+    }
+
     @Override
     public boolean select(@NotNull ArdwPortDescriptor descriptor) {
+
+        if(portName != null && ! portName.isEmpty()) {
+            return portName.equals(descriptor.getSystemName());
+        }
         return delegate.select(descriptor);
     }
 

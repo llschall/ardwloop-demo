@@ -40,9 +40,10 @@ public class DemoModel {
     }
 
     public void start(AbstractLoop refresher) {
-        ArdwloopStarter.get().setRetryConnection(true);
-        ArdwloopStarter.get().setSelector(selector);
-        model = ArdwloopStarter.get().start(program, IArdwConfig.BAUD_9600, refresher);
+        ArdwloopStarter starter = new ArdwloopStarter();
+        starter.setRetryConnection(true);
+        starter.setSelector(selector);
+        model = starter.start(program, IArdwConfig.BAUD_9600, refresher);
     }
 
     public void switchLed() {
